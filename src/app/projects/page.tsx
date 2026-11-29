@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { ProjectsContainer } from "@/modules/projects/server";
-import { projectsData } from "@/modules/projects/data/projects.data";
+import { ProjectsContainer, getProjects } from "@/modules/projects/server";
 
 export const metadata: Metadata = {
   title: "Proyectos",
   description: "Casos seleccionados de la experiencia profesional y académica de Anthony Díaz.",
 };
 
-export default function Page() {
+export default async function Page() {
+  const projects = await getProjects();
+
   return (
     <div className="projects-page">
       <header className="projects-hero">
@@ -23,7 +24,7 @@ export default function Page() {
           <span className="projects-hero__ring projects-hero__ring--one" />
           <span className="projects-hero__ring projects-hero__ring--two" />
           <span className="projects-hero__asterisk">✳</span>
-          <span className="projects-hero__number">{String(projectsData.length).padStart(2, "0")}</span>
+          <span className="projects-hero__number">{String(projects.length).padStart(2, "0")}</span>
           <span className="projects-hero__caption">proyectos<br />seleccionados</span>
         </div>
       </header>

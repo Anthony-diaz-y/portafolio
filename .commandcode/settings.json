@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Shell(powershell -NoProfile -Command \"Get-Content -Raw 'src/modules/projects/components/project-illustration.tsx' | Measure-Object -Character; (Get-Content 'src/modules/projects/components/project-illustration.tsx').Count\")",
+      "Shell(Get-ChildItem:*)",
+      "Shell(Rename-Item:*)",
+      "powershell"
+    ],
+    "deny": [],
+    "defaultMode": "default"
+  }
+}

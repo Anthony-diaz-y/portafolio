@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
-import { career } from "@/modules/about/data/career.data";
+import { career } from "@/modules/about";
 import { SITE } from "@/shared/constants/site.constants";
 
 export const metadata: Metadata = {

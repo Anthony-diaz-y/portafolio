@@ -23,7 +23,7 @@ export function ProjectDetail({ project, nextProject, projectNumber, projectCoun
         <span>Todos los proyectos</span>
       </Link>
 
-      <header className="project-detail__hero">
+      <header className={`project-detail__hero${project.image ? " project-detail__hero--media" : ""}`}>
         <div className="project-detail__intro">
           <span className="project-detail__eyebrow"><i aria-hidden="true" /> Caso {String(projectNumber).padStart(2, "0")} / {String(projectCount).padStart(2, "0")} <span>·</span> {project.year}</span>
           <h1>{project.title}</h1>
@@ -31,8 +31,40 @@ export function ProjectDetail({ project, nextProject, projectNumber, projectCoun
           <div className="project-detail__tags" aria-label="Tecnologías y enfoque del proyecto">
             {project.tags.map((tag) => <Badge key={tag} variant="secondary">{tag}</Badge>)}
           </div>
+          {project.liveUrl && (
+            <div className="project-detail__cta">
+              <Button asChild>
+                <a href={project.liveUrl} target="_blank" rel="noreferrer" aria-label={`Abrir demo de ${project.title} en una pestaña nueva`}>
+                  Ver demo <ArrowUpRight aria-hidden="true" />
+                </a>
+              </Button>
+              {project.repoUrl && (
+                <Button asChild variant="outline">
+                  <a href={project.repoUrl} target="_blank" rel="noreferrer" aria-label={`Ver código de ${project.title} en una pestaña nueva`}>
+                    Ver código <ArrowUpRight aria-hidden="true" />
+                  </a>
+                </Button>
+              )}
+            </div>
+          )}
         </div>
-        <ProjectIllustration projectId={project.id} variant="detail" />
+        {project.image ? (
+          <figure className="project-detail__shot">
+            {/* Imagen estática servida tal cual: evita la optimización en tiempo de ejecución. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={project.image.src}
+              alt={project.image.alt}
+              width={1440}
+              height={900}
+              loading="lazy"
+              decoding="async"
+            />
+            {project.image.caption && <figcaption>{project.image.caption}</figcaption>}
+          </figure>
+        ) : (
+          <ProjectIllustration projectId={project.id} variant="detail" />
+        )}
       </header>
 
       <div className="project-detail__chapters">

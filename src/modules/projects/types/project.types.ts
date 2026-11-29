@@ -11,6 +11,11 @@ export type Project = {
     approach: readonly string[];
     outcome: string;
   };
+  image?: {
+    src: string;
+    alt: string;
+    caption?: string;
+  };
   repoUrl?: string;
   liveUrl?: string;
 };
