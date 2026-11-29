@@ -20,6 +20,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
           <span className="project-card__art-chip" aria-hidden="true">
             {String(index + 1).padStart(2, "0")}
           </span>
+          {project.liveUrl && <span className="project-card__flag" aria-hidden="true">En vivo</span>}
           {project.image ? (
             <Image
               className="project-card__image"
@@ -36,7 +37,11 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
         </div>
         <div className="project-card__body">
           <div className="project-card__meta">
-            <span>Caso seleccionado</span>
+            {project.liveUrl ? (
+              <span className="project-card__status"><i aria-hidden="true" /> En producción</span>
+            ) : (
+              <span>Caso seleccionado</span>
+            )}
             <time>{project.year}</time>
           </div>
           <h2>

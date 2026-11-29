@@ -1,14 +1,18 @@
 import { describe, expect, it } from "vitest";
-import { sortByYearDesc } from "./project.utils";
+import { sortProjects } from "./project.utils";
 
-describe("sortByYearDesc", () => {
-  it("puts the newest first and breaks ties by title, without mutating the input", () => {
+describe("sortProjects", () => {
+  it("puts live projects first, then newest, then title, without mutating the input", () => {
     const input = [
-      { year: 2024, title: "c" },
-      { year: 2026, title: "b" },
-      { year: 2026, title: "a" },
+      { year: 2024, title: "publicado", liveUrl: "https://example.com" },
+      { year: 2026, title: "nuevo" },
+      { year: 2026, title: "anterior" },
     ];
-    expect(sortByYearDesc(input).map((i) => i.title)).toEqual(["a", "b", "c"]);
-    expect(input[0]?.title).toBe("c");
+    expect(sortProjects(input).map((i) => i.title)).toEqual([
+      "publicado",
+      "anterior",
+      "nuevo",
+    ]);
+    expect(input[0]?.title).toBe("publicado");
   });
 });

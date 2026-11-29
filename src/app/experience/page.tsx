@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { career } from "@/modules/about";
+import { RaccoonMascot } from "@/shared/components/raccoon-mascot";
 import { SITE } from "@/shared/constants/site.constants";
 
 export const metadata: Metadata = {
@@ -26,7 +27,10 @@ export default function Page() {
       </header>
       <div className="career-section-heading" id="recorrido">
         <div><span className="eyebrow">El camino hasta aquí</span><h2>Experiencia profesional</h2></div>
-        <span>{career.length} etapas <i>·</i> desarrollo y mejora continua</span>
+        <div className="career-section-heading__aside">
+          <RaccoonMascot pose="thinking" className="career-section-heading__mascot" />
+          <span>{career.length} etapas <i>·</i> desarrollo y mejora continua</span>
+        </div>
       </div>
       <ol className="career-list">
         {career.map((entry) => (

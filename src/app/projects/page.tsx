@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { ProjectsContainer, getProjects } from "@/modules/projects/server";
+import { RaccoonMascot } from "@/shared/components/raccoon-mascot";
 
 export const metadata: Metadata = {
   title: "Proyectos",
@@ -31,7 +32,10 @@ export default async function Page() {
 
       <div className="projects-section-heading">
         <div><span className="eyebrow">Casos de estudio</span><h2>Del reto al resultado.</h2></div>
-        <span>Experiencia profesional <i>+</i> proyectos académicos</span>
+        <div className="projects-section-heading__aside">
+          <RaccoonMascot pose="waving" className="projects-section-heading__mascot" />
+          <span>Los casos con demo se abren en una pestaña nueva.</span>
+        </div>
       </div>
       <ProjectsContainer />
 

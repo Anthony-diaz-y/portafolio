@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ProfileBioContainer } from "@/modules/about";
+import { RaccoonMascot } from "@/shared/components/raccoon-mascot";
 
 export const metadata: Metadata = {
   title: "Sobre mí",
@@ -15,7 +16,7 @@ export default function Page() {
           <h1>Sobre mí <em>y cómo pienso.</em></h1>
           <p>Aprendo a entender los procesos y a construir sistemas que los hacen más simples.</p>
         </div>
-        <div className="about-page__seal" aria-hidden="true"><span>02</span><small>caminos<br />en formación</small><i>✳</i></div>
+        <RaccoonMascot pose="talking" className="about-page__mascot" />
       </header>
       <ProfileBioContainer />
     </div>

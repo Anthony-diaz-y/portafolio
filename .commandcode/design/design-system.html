@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Design system · Anthony Díaz</title>
+  <!-- Reads the real project tokens. Must be served from the project root (never opened with file://). -->
+  <link rel="stylesheet" href="../../src/styles/globals.css" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: clamp(1.25rem, 4vw, 3rem);
+      background: var(--background);
+      color: var(--foreground);
+      font-family: var(--font-geist-sans, ui-sans-serif, system-ui), sans-serif;
+    }
+    h1, h2, h3, p { margin: 0; }
+    code, .mono { font-family: var(--font-geist-mono, ui-monospace, monospace); }
+    .stack { display: grid; gap: 2.5rem; max-width: 1120px; margin-inline: auto; }
+    .lede { margin-top: 0.6rem; max-width: 62ch; color: var(--muted-foreground); line-height: 1.7; }
+    .section { display: grid; gap: 1rem; padding-top: 1.75rem; border-top: 1px solid var(--border); }
+    .section > h2 { font-size: 1.1rem; letter-spacing: -0.03em; }
+    .panel { display: grid; gap: 1rem; padding: 1rem; border-radius: var(--project-card-radius); background: var(--background); color: var(--foreground); }
+    .grid { display: grid; gap: 0.85rem; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+    .swatch { padding: 0.85rem; border: 1px solid var(--border); border-radius: 10px; background: var(--card); }
+    .chip { height: 52px; border: 1px solid var(--border); border-radius: 8px; }
+    .meta { margin-top: 0.5rem; font-family: var(--font-geist-mono, monospace); font-size: 0.66rem; line-height: 1.45; color: var(--muted-foreground); overflow-wrap: anywhere; }
+    .row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+    .btn { display: inline-flex; min-height: 38px; align-items: center; justify-content: center; padding-inline: 1rem; border: 1px solid transparent; border-radius: var(--project-action-radius); font-size: 0.84rem; font-weight: 600; }
+    .btn--primary { background: var(--primary); color: var(--primary-foreground); }
+    .btn--outline { border-color: var(--border); background: var(--background); color: var(--foreground); }
+    .btn--ghost { color: var(--foreground); }
+    .btn--secondary { background: var(--secondary); color: var(--secondary-foreground); }
+    .specimen-display { font-size: clamp(2rem, 5vw, 4rem); font-weight: 560; line-height: 1.02; letter-spacing: -0.08em; }
+    .specimen-title { font-size: clamp(1.4rem, 2.6vw, 2.2rem); font-weight: 570; letter-spacing: -0.05em; }
+    .specimen-body { max-width: 68ch; color: var(--muted-foreground); font-size: 0.95rem; line-height: 1.75; }
+    .specimen-mono { font-family: var(--font-geist-mono, monospace); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    .flag { display: inline-block; padding: 0.28rem 0.5rem; border-radius: var(--project-flag-radius); background: var(--accent); color: var(--foreground); font-family: var(--font-geist-mono, monospace); font-size: 0.58rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; transform: rotate(3deg); }
+    .list { display: grid; gap: 0.45rem; margin: 0; padding-left: 1.1rem; color: var(--muted-foreground); line-height: 1.6; }
+    .raccoon-mascot { display: block; }
+  </style>
+</head>
+<body>
+  <main class="stack">
+    <header>
+      <p class="specimen-mono">Brand · Portfolio</p>
+      <h1 class="specimen-display">Anthony Díaz</h1>
+      <p class="lede">Portafolio de casos full stack. Verde narra, el naranja señala estados en vivo y demos, y el mapache pixel-art firma la sección de proyectos. Este archivo lee los tokens reales de <code>src/styles/globals.css</code>.</p>
+    </header>
+
+    <section class="section">
+      <h2>Color · light</h2>
+      <div class="grid">
+        <div class="swatch"><div class="chip" style="background: var(--background)"></div><p class="meta">--background</p></div>
+        <div class="swatch"><div class="chip" style="background: var(--foreground)"></div><p class="meta">--foreground</p></div>
+        <div class="swatch"><div class="chip" style="background: var(--card)"></div><p class="meta">--card</p></div>
+        <div class="swatch"><div class="chip" style="background: var(--primary)"></div><p class="meta">--primary</p></div>
+        <div class="swatch"><div class="chip" style="background: var(--accent)"></div><p class="meta">--accent</p></div>
+        <div class="swatch"><div class="chip" style="background: var(--muted)"></div><p class="meta">--muted</p></div>
+        <div class="swatch"><div class="chip" style="background: var(--muted-foreground)"></div><p class="meta">--muted-foreground</p></div>
+        <div class="swatch"><div class="chip" style="background: var(--border)"></div><p class="meta">--border</p></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Color · dark</h2>
+      <div class="panel dark">
+        <div class="grid">
+          <div class="swatch"><div class="chip" style="background: var(--background)"></div><p class="meta">--background</p></div>
+          <div class="swatch"><div class="chip" style="background: var(--foreground)"></div><p class="meta">--foreground</p></div>
+          <div class="swatch"><div class="chip" style="background: var(--card)"></div><p class="meta">--card</p></div>
+          <div class="swatch"><div class="chip" style="background: var(--primary)"></div><p class="meta">--primary</p></div>
+          <div class="swatch"><div class="chip" style="background: var(--accent)"></div><p class="meta">--accent</p></div>
+          <div class="swatch"><div class="chip" style="background: var(--muted)"></div><p class="meta">--muted</p></div>
+          <div class="swatch"><div class="chip" style="background: var(--muted-foreground)"></div><p class="meta">--muted-foreground</p></div>
+          <div class="swatch"><div class="chip" style="background: var(--border)"></div><p class="meta">--border</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Mascota · tokens locales</h2>
+      <div class="raccoon-mascot">
+        <div class="grid">
+          <div class="swatch"><div class="chip" style="background: var(--raccoon-fur)"></div><p class="meta">--raccoon-fur</p></div>
+          <div class="swatch"><div class="chip" style="background: var(--raccoon-fur-dark)"></div><p class="meta">--raccoon-fur-dark</p></div>
+          <div class="swatch"><div class="chip" style="background: var(--raccoon-mask)"></div><p class="meta">--raccoon-mask</p></div>
+          <div class="swatch"><div class="chip" style="background: var(--raccoon-cream)"></div><p class="meta">--raccoon-cream</p></div>
+          <div class="swatch"><div class="chip" style="background: var(--raccoon-screen)"></div><p class="meta">--raccoon-screen</p></div>
+          <div class="swatch"><div class="chip" style="background: var(--raccoon-screen-inner)"></div><p class="meta">--raccoon-screen-inner</p></div>
+          <div class="swatch"><div class="chip" style="background: var(--raccoon-code)"></div><p class="meta">--raccoon-code</p></div>
+          <div class="swatch"><div class="chip" style="background: var(--raccoon-code-warm)"></div><p class="meta">--raccoon-code-warm</p></div>
+          <div class="swatch"><div class="chip" style="background: var(--raccoon-key)"></div><p class="meta">--raccoon-key</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Tipografía</h2>
+      <p class="specimen-display">Del reto al resultado.</p>
+      <p class="specimen-title">Vigía · Vigilancia epidemiológica</p>
+      <p class="specimen-body">Geist Sans para titulares y cuerpo; Geist Mono para contadores, flags y etiquetas técnicas. Escala display con clamp, cuerpo entre 0.72rem y 1.08rem, medida máxima de 68ch.</p>
+      <p class="specimen-mono">Caso 01 / 07 · 2026</p>
+    </section>
+
+    <section class="section">
+      <h2>Botones</h2>
+      <div class="row">
+        <span class="btn btn--primary">Ver demo</span>
+        <span class="btn btn--outline">Ver caso</span>
+        <span class="btn btn--secondary">Secundario</span>
+        <span class="btn btn--ghost">Ghost</span>
+        <span class="flag">En vivo</span>
+      </div>
+      <p class="lede">La implementación real vive en <code>src/shared/ui/button.tsx</code> (cva): default, outline, secondary, ghost, destructive, link. Radios de proyecto: <code>--project-card-radius</code>, <code>--project-action-radius</code>, <code>--project-flag-radius</code>.</p>
+    </section>
+
+    <section class="section">
+      <h2>Layout de proyectos</h2>
+      <ul class="list">
+        <li><code>--projects-grid-gap</code> · separación de la grilla.</li>
+        <li><code>--projects-featured-columns</code> · split del caso con demo.</li>
+        <li>≥1024px: 12 columnas, cards span 6, caso en producción span 12.</li>
+        <li>&lt;1024px: grilla de 2 y 1 columna existente.</li>
+        <li>Home hero: grid centrado 560px / 760px, gap <code>clamp(2rem, 4vw, 4rem)</code>, mascota de 620px. Hueco texto-arte medido: 134px a 1920 (antes ~750px).</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>Movimiento</h2>
+      <ul class="list">
+        <li>Mascota compartida: idle 4.4s, cola 3.6s, orejas 6.2s / 7.1s, parpadeo 6s (segundo mapache +2.4s).</li>
+        <li><code>typing</code>: patas 480ms alternas, teclas 480ms, cursor 1.1s. <code>waving</code>: brazo 2.1s.</li>
+        <li><code>thinking</code>: puntos 1.6s escalonados, brazo 3.6s. <code>writing</code>: pluma 900ms.</li>
+        <li>Solo corre con <code>prefers-reduced-motion: no-preference</code>; con reducido se apaga por completo (verificado en home, trayectoria, sobre mí y contacto).</li>
+        <li>Hover de card 220ms, inclinación alterna ±0.35deg; flecha de demo 180ms.</li>
+        <li>Solo se animan <code>transform</code> y <code>opacity</code>.</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

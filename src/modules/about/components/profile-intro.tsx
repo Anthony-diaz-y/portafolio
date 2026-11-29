@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowDownRight, ArrowUpRight, MapPin } from "lucide-react";
 import { Button } from "@/shared/ui/button";
+import { RaccoonMascot } from "@/shared/components/raccoon-mascot";
 import { SITE } from "@/shared/constants/site.constants";
 import type { Profile } from "../types/profile.types";
 
@@ -37,16 +38,8 @@ export function ProfileIntro({ profile }: ProfileIntroProps) {
         <div className="hero-art__orbit hero-art__orbit--inner" />
         <div className="hero-art__spark hero-art__spark--one">✳</div>
         <div className="hero-art__spark hero-art__spark--two">✦</div>
-        <div className="hero-art__card">
-          <span className="hero-art__window"><i /><i /><i /></span>
-          <span className="hero-art__code hero-art__code--short" />
-          <span className="hero-art__code" />
-          <span className="hero-art__code hero-art__code--medium" />
-          <span className="hero-art__code hero-art__code--short hero-art__code--accent" />
-          <span className="hero-art__code hero-art__code--medium" />
-          <span className="hero-art__cursor" />
-          <span className="hero-art__label">idea → realidad</span>
-        </div>
+        <RaccoonMascot pose="typing" className="hero-art__mascot" />
+        <span className="hero-art__label">idea → realidad</span>
         <span className="hero-art__caption">Un paso a la vez <span>↗</span></span>
       </div>
     </section>

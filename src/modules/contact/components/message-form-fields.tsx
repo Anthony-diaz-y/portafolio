@@ -22,30 +22,32 @@ function FieldError({ id, message }: { id: string; message?: string }) {
 export function MessageFormFields({ register, errors }: MessageFormFieldsProps) {
   return (
     <>
-      <div className="space-y-2">
-        <Label htmlFor="message-name">Nombre</Label>
-        <Input
-          id="message-name"
-          autoComplete="name"
-          aria-invalid={Boolean(errors.name)}
-          aria-describedby={errors.name ? "message-name-error" : undefined}
-          {...register("name")}
-        />
-        <FieldError id="message-name-error" message={errors.name} />
+      <div className="contact-form__row">
+        <div className="contact-form__field">
+          <Label htmlFor="message-name">Nombre</Label>
+          <Input
+            id="message-name"
+            autoComplete="name"
+            aria-invalid={Boolean(errors.name)}
+            aria-describedby={errors.name ? "message-name-error" : undefined}
+            {...register("name")}
+          />
+          <FieldError id="message-name-error" message={errors.name} />
+        </div>
+        <div className="contact-form__field">
+          <Label htmlFor="message-email">Correo electrónico</Label>
+          <Input
+            id="message-email"
+            type="email"
+            autoComplete="email"
+            aria-invalid={Boolean(errors.email)}
+            aria-describedby={errors.email ? "message-email-error" : undefined}
+            {...register("email")}
+          />
+          <FieldError id="message-email-error" message={errors.email} />
+        </div>
       </div>
-      <div className="space-y-2">
-        <Label htmlFor="message-email">Correo electrónico</Label>
-        <Input
-          id="message-email"
-          type="email"
-          autoComplete="email"
-          aria-invalid={Boolean(errors.email)}
-          aria-describedby={errors.email ? "message-email-error" : undefined}
-          {...register("email")}
-        />
-        <FieldError id="message-email-error" message={errors.email} />
-      </div>
-      <div className="space-y-2">
+      <div className="contact-form__field">
         <Label htmlFor="message-body">Mensaje</Label>
         <Textarea
           id="message-body"
